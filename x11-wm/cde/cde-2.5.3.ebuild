@@ -50,8 +50,10 @@ RDEPEND="
 	app-shells/ksh
 	dev-lang/tcl
 	net-libs/libtirpc
+	net-nds/rpcbind
 	dev-db/lmdb
 	media-libs/libjpeg-turbo
+	sys-apps/xinetd[rpc]
 	sys-libs/libutempter
 	sys-libs/pam
 	x11-apps/sessreg
@@ -98,6 +100,9 @@ src_configure() {
 
 src_install() {
 	emake DESTDIR="${D}" install
+
+	insinto /etc/xinetd.d
+	doins "${FILESDIR}/cmsd"
 
 	insinto /usr/share/xsessions
 	doins contrib/desktopentry/cde.desktop

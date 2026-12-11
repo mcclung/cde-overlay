@@ -95,7 +95,7 @@ src_configure() {
 
 	econf \
 		--prefix=/usr \
-		$(use_enable docs)
+		$(usex docs "" --disable-docs)
 }
 
 src_install() {
